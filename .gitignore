@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+katalog_perpus.json
+riwayat_peminjaman.json
+akun_pengguna.json
