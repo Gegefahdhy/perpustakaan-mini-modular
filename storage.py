@@ -58,20 +58,27 @@ def simpan_peminjaman(data):
 
 
 def muat_akun():
+    akun_admin_default = {
+        "username": "admin",
+        "password": hash_password("admin123"),
+        "nama": "Administrator",
+        "role": "admin",
+    }
+
     if not os.path.exists(FILE_AKUN):
-        data_awal = [
-            {
-                "username": "admin",
-                "password": hash_password("admin123"),
-                "nama": "Administrator",
-                "role": "admin",
-            }
-        ]
+        data_awal = [akun_admin_default]
         simpan_akun(data_awal)
         return data_awal
 
     with open(FILE_AKUN, "r", encoding="utf-8") as file:
-        return json.load(file)
+        data_akun = json.load(file)
+
+    ada_admin = any(akun.get("role") == "admin" for akun in data_akun)
+    if not ada_admin:
+        data_akun.insert(0, akun_admin_default)
+        simpan_akun(data_akun)
+
+    return data_akun
 
 
 def simpan_akun(data):
