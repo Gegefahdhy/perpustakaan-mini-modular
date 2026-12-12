@@ -1,6 +1,6 @@
 import json
 import os
-from auth import hash_password
+from aut import hash_password
 
 FILE_KATALOG = "katalog_perpus.json"
 FILE_PINJAM = "riwayat_peminjaman.json"
