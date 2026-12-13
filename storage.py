@@ -43,7 +43,7 @@ def simpan_katalog(data):
     with open(FILE_KATALOG, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
 
-
+#riwayat peminjaman
 def muat_peminjaman():
     if not os.path.exists(FILE_PINJAM):
         simpan_peminjaman([])
@@ -73,6 +73,7 @@ def muat_akun():
     with open(FILE_AKUN, "r", encoding="utf-8") as file:
         data_akun = json.load(file)
 
+    #mengiterasi akun
     ada_admin = any(akun.get("role") == "admin" for akun in data_akun)
     if not ada_admin:
         data_akun.insert(0, akun_admin_default)
